@@ -1,0 +1,121 @@
+# Програма виводить фігури за зразком через меню
+# Користувач обирає букву фігури (а, б, в, г, д, е, ж, з, и, к)
+
+side = int(input("Введіть розмір фігури: "))
+symbol = input("Введіть символ: ")
+
+while True:
+    print("\n===== МЕНЮ =====")
+    print("а, б, в, г, д")
+    print("е, ж, з, и, к")
+    print("0 - вихід")
+
+    choice = input("Оберіть фігуру: ").lower()
+
+    if choice == "0":
+        print("Програму завершено.")
+        break
+
+    # Фігура а
+    elif choice == "а":
+        for i in range(side):
+            for j in range(side):
+                if j >= i:
+                    print(symbol, end="")
+                else:
+                    print(" ", end="")
+            print()
+
+    # Фігура б
+    elif choice == "б":
+        for i in range(side):
+            for j in range(side):
+                if j <= i:
+                    print(symbol, end="")
+                else:
+                    print(" ", end="")
+            print()
+
+    # Фігура в
+    elif choice == "в":
+        for i in range(side):
+            for j in range(side):
+                if i <= j and i + j < side:
+                    print(symbol, end="")
+                else:
+                    print(" ", end="")
+            print()
+
+    # Фігура г
+    elif choice == "г":
+        for i in range(side):
+            for j in range(side):
+                if i >= j and i + j >= side - 1:
+                    print(symbol, end="")
+                else:
+                    print(" ", end="")
+            print()
+
+    # Фігура д
+    elif choice == "д":
+        for i in range(side):
+            for j in range(side):
+                if i <= j and i + j < side or i >= j and i + j >= side - 1:
+                    print(symbol, end="")
+                else:
+                    print(" ", end="")
+            print()
+
+    # Фігура е
+    elif choice == "е":
+        for i in range(side):
+            for j in range(side):
+                if i <= j and i + j < side or i >= j and i + j >= side - 1 or \
+                   j <= i and i + j < side or j >= i and i + j >= side - 1:
+                    print(symbol, end="")
+                else:
+                    print(" ", end="")
+            print()
+
+    # Фігура ж
+    elif choice == "ж":
+        for i in range(side):
+            for j in range(side):
+                if j <= i and j < side // 2 or j <= side - i - 1 and j < side // 2:
+                    print(symbol, end="")
+                else:
+                    print(" ", end="")
+            print()
+
+    # Фігура з
+    elif choice == "з":
+        for i in range(side):
+            for j in range(side):
+                if j >= i and j >= side - i - 1:
+                    print(symbol, end="")
+                else:
+                    print(" ", end="")
+            print()
+
+    # Фігура и
+    elif choice == "и":
+        for i in range(side):
+            for j in range(side):
+                if j >= i:
+                    print(symbol, end="")
+                else:
+                    print(" ", end="")
+            print()
+
+    # Фігура к
+    elif choice == "к":
+        for i in range(side):
+            for j in range(side):
+                if j >= side - i - 1:
+                    print(symbol, end="")
+                else:
+                    print(" ", end="")
+            print()
+
+    else:
+        print("Невірний вибір!")
